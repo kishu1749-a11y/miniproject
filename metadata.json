@@ -1,0 +1,6 @@
+{
+  "name": "sentiment analysis — Social Listening & Review Intelligence",
+  "description": "Search any product across X, Reddit, YouTube, Instagram, and TikTok to clean noise, classify Positive/Neutral/Negative sentiment, and inspect brand perception.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

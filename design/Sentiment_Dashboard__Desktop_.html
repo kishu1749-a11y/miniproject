@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sentiment analysis — Brand &amp; Marketing Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f78c0533d2e8b028===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'positive': '#15803D',
+        'on-positive': '#FFFFFF',
+        'positive-container': '#DCFCE7',
+        'on-positive-container': '#14532D',
+        'negative': '#B91C1C',
+        'on-negative': '#FFFFFF',
+        'negative-container': '#FEE2E2',
+        'on-negative-container': '#7F1D1D',
+        'neutral-sentiment': '#475569',
+        'on-neutral-sentiment': '#FFFFFF',
+        'neutral-sentiment-container': '#E2E8F0',
+        'on-neutral-sentiment-container': '#1E293B',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#565E74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAE2FD',
+        'light-on-secondary-container': '#5C647A',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#FFDADB',
+        'light-on-surface-variant': '#5B4041',
+        'light-outline': '#8F6F70',
+        'light-outline-variant': '#E3BDBF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#BEC6E0',
+        'dark-on-secondary': '#283044',
+        'dark-secondary-container': '#3F465C',
+        'dark-on-secondary-container': '#ADB4CE',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#5B4041',
+        'dark-on-surface-variant': '#E3BDBF',
+        'dark-outline': '#AA888A',
+        'dark-outline-variant': '#5B4041',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'chart-update': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top App Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-surface-container-highest sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-md text-light-on-surface block leading-none" data-design-text-token="title-md">sentiment analysis</span>
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Social Listening &amp; Review Intelligence</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-positive-container text-on-positive-container">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="All social channels connected" class="inline-block w-2 h-2 rounded-full bg-positive"></span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">5 Social Channels Live</span>
+          </span>
+          <button id="btn-refresh" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Re-run social collection" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-surface-container-highest hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]">refresh</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Universal Product Search & Hero Wedge -->
+      <section aria-labelledby="search-heading" class="bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="max-w-prose">
+            <h1 id="search-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">
+              Search any product across social media
+            </h1>
+            <p class="font-body text-body-md text-light-secondary mt-gutter-xs text-pretty" data-design-text-token="body-md">
+              Collects public reviews from X, Reddit, YouTube, Instagram, and TikTok, strips spam and noise, and classifies sentiment into Positive, Negative, and Neutral.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Formula:</span>
+            <span class="font-mono text-mono-sm bg-light-surface-container-low text-light-on-surface px-gutter-sm py-gutter-xs rounded border border-light-surface-container-highest" data-design-text-token="mono-sm">Net = %Pos − %Neg</span>
+          </div>
+        </div>
+
+        <form id="product-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-xs w-full bg-light-surface border border-light-surface-container-highest rounded px-gutter-sm py-gutter-xs focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center flex-1 min-w-0">
+            <span class="material-symbols-outlined text-light-secondary text-[20px] mr-gutter-sm ml-gutter-xs shrink-0" aria-hidden="true">search</span>
+            <input id="product-search-input" type="search" aria-label="Search any product name" value="Sony WH-1000XM5" placeholder="Type any product name (e.g. Dyson Airwrap, Tesla Model 3, Nike Pegasus 41)..." class="flex-1 min-w-0 bg-transparent border-0 focus:ring-0 font-body text-body-lg text-light-on-surface placeholder:text-light-secondary">
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="font-body text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Analyze product</span>
+          </button>
+        </form>
+
+        <!-- Quick-Switch Product Chips (covers all product categories) -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Popular products:</span>
+          <button type="button" data-product-preset="Sony WH-1000XM5" class="preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-primary bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm transition-colors duration-state-change">Sony WH-1000XM5</button>
+          <button type="button" data-product-preset="Dyson Airwrap" class="preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change">Dyson Airwrap</button>
+          <button type="button" data-product-preset="Nike Pegasus 41" class="preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change">Nike Pegasus 41</button>
+          <button type="button" data-product-preset="iPhone 16 Pro" class="preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change">iPhone 16 Pro</button>
+          <button type="button" data-product-preset="Olaplex No. 3" class="preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change">Olaplex No. 3</button>
+        </div>
+      </section>
+
+      <!-- 4-Step Program Flow Pipeline Strip -->
+      <section aria-label="Processing pipeline" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Step 1: Collect -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">1. COLLECT SOCIAL DATA</span>
+            <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">cloud_download</span>
+          </div>
+          <div>
+            <p id="stat-raw" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">5,232</p>
+            <p class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">Raw comments across 5 platforms</p>
+          </div>
+        </article>
+
+        <!-- Step 2: Clean -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">2. CLEAN COMMENTS</span>
+            <span class="material-symbols-outlined text-light-tertiary text-[18px]" aria-hidden="true">cleaning_services</span>
+          </div>
+          <div>
+            <p id="stat-cleaned" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">4,820</p>
+            <p id="stat-removed" class="font-body text-body-md text-light-secondary tabular-nums" data-design-text-token="body-md">412 URLs, bots &amp; spam removed</p>
+          </div>
+        </article>
+
+        <!-- Step 3: Classify -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">3. CLASSIFY SENTIMENT</span>
+            <span class="material-symbols-outlined text-light-secondary text-[18px]" aria-hidden="true">category</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="pill-pos" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-positive-container text-on-positive-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-positive" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">64.2% Pos</span>
+            </span>
+            <span id="pill-neu" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-neutral-sentiment-container text-on-neutral-sentiment-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-neutral-sentiment" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">21.4% Neu</span>
+            </span>
+            <span id="pill-neg" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-negative-container text-on-negative-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-negative" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">14.4% Neg</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Step 4: Net Score -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">4. NET SENTIMENT SCORE</span>
+            <span class="material-symbols-outlined text-positive text-[18px]" aria-hidden="true">monitoring</span>
+          </div>
+          <div>
+            <p id="stat-net" class="font-mono text-mono-lg text-positive tabular-nums" data-design-text-token="mono-lg">+49.8</p>
+            <p id="stat-verdict" class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">Strong positive brand perception</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Step 4 Visualizations: 2-Column Charts Grid -->
+      <section aria-label="Sentiment charts and graphs" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left Chart: 3-Way Classification Donut & Breakdown (5 cols) -->
+        <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sentiment breakdown</h2>
+              <p id="chart-product-subtitle" class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">Sony WH-1000XM5 · 4,820 cleaned reviews</p>
+            </div>
+            <span class="font-mono text-mono-sm bg-light-surface-container-low text-light-on-surface px-gutter-sm py-gutter-xs rounded" data-design-text-token="mono-sm">3 Classes</span>
+          </header>
+
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
+            <!-- SVG Donut Chart -->
+            <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+              <svg id="donut-svg" viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="Sentiment classification donut chart">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#ECEEF0" stroke-width="14"></circle>
+                <circle id="donut-pos" cx="60" cy="60" r="46" fill="none" stroke="#15803D" stroke-width="14" stroke-dasharray="185.5 289" stroke-dashoffset="0"></circle>
+                <circle id="donut-neu" cx="60" cy="60" r="46" fill="none" stroke="#475569" stroke-width="14" stroke-dasharray="61.8 289" stroke-dashoffset="-185.5"></circle>
+                <circle id="donut-neg" cx="60" cy="60" r="46" fill="none" stroke="#B91C1C" stroke-width="14" stroke-dasharray="41.7 289" stroke-dashoffset="-247.3"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="donut-center-pct" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">64.2%</span>
+                <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Positive</span>
+              </div>
+            </div>
+
+            <!-- Legend Rows -->
+            <div class="flex-1 w-full flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-sm bg-positive shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Positive</span>
+                </div>
+                <span id="legend-pos" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3,094 (64.2%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-sm bg-neutral-sentiment shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Neutral</span>
+                </div>
+                <span id="legend-neu" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1,032 (21.4%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-sm bg-negative shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Negative</span>
+                </div>
+                <span id="legend-neg" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">694 (14.4%)</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">Top praise: Noise cancellation, battery</span>
+            <span class="font-body text-label-sm text-negative" data-design-text-token="label-sm">Top complaint: Earcup heat</span>
+          </footer>
+        </article>
+
+        <!-- Right Chart: Platform-by-Platform Stacked Sentiment Bar Chart (7 cols) -->
+        <article class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sentiment by social platform</h2>
+              <p class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">Positive, neutral, and negative share across collected channels</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-secondary"><span class="w-2.5 h-2.5 rounded-sm bg-positive"></span>Pos</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-secondary"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-sentiment"></span>Neu</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-secondary"><span class="w-2.5 h-2.5 rounded-sm bg-negative"></span>Neg</span>
+            </div>
+          </header>
+
+          <!-- Platform Stacked Bars -->
+          <div id="platform-bars" class="flex flex-col gap-gutter-md">
+            <!-- Populated by script -->
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">All 5 platforms normalized after bot &amp; URL filtering</span>
+            <span id="platform-total-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">4,820 total</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Classified Social Reviews & Cleaning Inspector -->
+      <section aria-labelledby="reviews-heading" class="bg-light-surface-container-lowest border border-light-surface-container-highest rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="reviews-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Classified social comments</h2>
+            <p class="font-body text-body-md text-light-secondary" data-design-text-token="body-md">Cleaned comments ready for brand &amp; marketing review</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Sentiment Filter Pills -->
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter by sentiment">
+              <button type="button" data-filter="all" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm transition-colors duration-state-change">All</button>
+              <button type="button" data-filter="positive" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-sm transition-colors duration-state-change">Positive</button>
+              <button type="button" data-filter="neutral" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-sm transition-colors duration-state-change">Neutral</button>
+              <button type="button" data-filter="negative" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-sm transition-colors duration-state-change">Negative</button>
+            </div>
+
+            <!-- Toggle Raw vs Cleaned -->
+            <button id="toggle-cleaning-diff" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cleaning_services</span>
+              <span data-design-text-token="label-sm">Show raw vs. cleaned</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div id="reviews-list" class="flex flex-col divide-y divide-light-surface-container-high">
+          <!-- Populated by script -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        "Sony WH-1000XM5": {
+          raw: 5232, removed: 412, pos: 64.2, neu: 21.4, neg: 14.4,
+          praise: "Noise cancellation, battery", complaint: "Earcup heat",
+          platforms: [
+            { name: "Reddit", count: 1420, pos: 68, neu: 19, neg: 13 },
+            { name: "YouTube", count: 1180, pos: 71, neu: 18, neg: 11 },
+            { name: "X (Twitter)", count: 960, pos: 54, neu: 26, neg: 20 },
+            { name: "TikTok", count: 780, pos: 65, neu: 22, neg: 13 },
+            { name: "Instagram", count: 480, pos: 61, neu: 25, neg: 14 }
+          ],
+          reviews: [
+            { platform: "Reddit", sentiment: "positive", cleaned: "ANC blocks out subway noise completely and battery easily lasts my whole workweek.", raw: "ANC blocks out subway noise completely!! 🔥🔥 and battery easily lasts my whole workweek https://amzn.to/spam #ad" },
+            { platform: "X (Twitter)", sentiment: "negative", cleaned: "Earcups get warm after two hours on calls and the hinge feels stiffer than XM4.", raw: "@SonySupport Earcups get warm after two hours on calls and the hinge feels stiffer than XM4 😤😤 #headphones" },
+            { platform: "YouTube", sentiment: "neutral", cleaned: "Multipoint pairing works reliably between Mac and Android, though call mic is average outdoors.", raw: "Multipoint pairing works reliably between Mac and Android, though call mic is average outdoors. Check my bio!!" },
+            { platform: "TikTok", sentiment: "positive", cleaned: "Lightweight enough for 8-hour flights and quick charge saved me before boarding.", raw: "Lightweight enough for 8-hour flights ✈️ and quick charge saved me before boarding #fyp #tech" }
+          ]
+        },
+        "Dyson Airwrap": {
+          raw: 6890, removed: 620, pos: 58.6, neu: 23.1, neg: 18.3,
+          praise: "Zero heat damage, speed", complaint: "High price, learning curve",
+          platforms: [
+            { name: "TikTok", count: 2410, pos: 64, neu: 21, neg: 15 },
+            { name: "Instagram", count: 1620, pos: 61, neu: 23, neg: 16 },
+            { name: "YouTube", count: 1120, pos: 57, neu: 24, neg: 19 },
+            { name: "Reddit", count: 680, pos: 45, neu: 26, neg: 29 },
+            { name: "X (Twitter)", count: 440, pos: 51, neu: 27, neg: 22 }
+          ],
+          reviews: [
+            { platform: "TikTok", sentiment: "positive", cleaned: "Cut my morning blowout time in half without leaving my ends dry.", raw: "Cut my morning blowout time in half!! 💖✨ without leaving my ends dry #hairtok #dyson" },
+            { platform: "Reddit", sentiment: "negative", cleaned: "Curls drop within two hours on fine hair unless you use heavy mousse.", raw: "Curls drop within two hours on fine hair unless you use heavy mousse 😒 Waste of $600 imo http://bit.ly/x" },
+            { platform: "YouTube", sentiment: "neutral", cleaned: "Attachments click in securely, though the travel case is bulky for carry-on bags.", raw: "Attachments click in securely, though the travel case is bulky for carry-on bags. Subscribe for more!" }
+          ]
+        },
+        "Nike Pegasus 41": {
+          raw: 3410, removed: 218, pos: 71.5, neu: 17.8, neg: 10.7,
+          praise: "ReactX cushion, durability", complaint: "Narrow toe box",
+          platforms: [
+            { name: "Reddit", count: 1090, pos: 74, neu: 17, neg: 9 },
+            { name: "Instagram", count: 840, pos: 73, neu: 18, neg: 9 },
+            { name: "YouTube", count: 590, pos: 69, neu: 19, neg: 12 },
+            { name: "TikTok", count: 410, pos: 70, neu: 17, neg: 13 },
+            { name: "X (Twitter)", count: 262, pos: 66, neu: 20, neg: 14 }
+          ],
+          reviews: [
+            { platform: "Reddit", sentiment: "positive", cleaned: "ReactX foam feels noticeably bouncier on 10-mile tempo runs than the 40.", raw: "ReactX foam feels noticeably bouncier on 10-mile tempo runs than the 40 🏃‍♂️💨 #running" },
+            { platform: "X (Twitter)", sentiment: "negative", cleaned: "Toe box runs slightly narrow for wide feet on long summer runs.", raw: "@NikeRunning Toe box runs slightly narrow for wide feet on long summer runs 👟" },
+            { platform: "YouTube", sentiment: "neutral", cleaned: "Outsole traction holds well on wet pavement; weight is right around 10.4 oz.", raw: "Outsole traction holds well on wet pavement; weight is right around 10.4 oz. Link in desc!" }
+          ]
+        },
+        "iPhone 16 Pro": {
+          raw: 14820, removed: 1340, pos: 54.8, neu: 26.2, neg: 19.0,
+          praise: "4K120 video, battery life", complaint: "Camera Control placement",
+          platforms: [
+            { name: "X (Twitter)", count: 4620, pos: 51, neu: 27, neg: 22 },
+            { name: "YouTube", count: 3840, pos: 62, neu: 23, neg: 15 },
+            { name: "Reddit", count: 2490, pos: 49, neu: 28, neg: 23 },
+            { name: "TikTok", count: 1580, pos: 58, neu: 26, neg: 16 },
+            { name: "Instagram", count: 950, pos: 57, neu: 27, neg: 16 }
+          ],
+          reviews: [
+            { platform: "YouTube", sentiment: "positive", cleaned: "4K 120fps Dolby Vision footage looks sharp straight out of the pocket.", raw: "4K 120fps Dolby Vision footage looks sharp straight out of the pocket!! 🎥🔥 #shotoniphone" },
+            { platform: "Reddit", sentiment: "negative", cleaned: "Camera Control button sits too low for comfortable one-handed portrait shots.", raw: "Camera Control button sits too low for comfortable one-handed portrait shots 🙄🙄" },
+            { platform: "X (Twitter)", sentiment: "neutral", cleaned: "A18 Pro thermals stay cooler than 15 Pro during extended gaming sessions.", raw: "A18 Pro thermals stay cooler than 15 Pro during extended gaming sessions.RT to win!" }
+          ]
+        },
+        "Olaplex No. 3": {
+          raw: 4120, removed: 380, pos: 61.0, neu: 20.5, neg: 18.5,
+          praise: "Bond repair, shine", complaint: "Small bottle size",
+          platforms: [
+            { name: "TikTok", count: 1480, pos: 64, neu: 19, neg: 17 },
+            { name: "Instagram", count: 980, pos: 62, neu: 21, neg: 17 },
+            { name: "Reddit", count: 720, pos: 55, neu: 22, neg: 23 },
+            { name: "YouTube", count: 390, pos: 61, neu: 21, neg: 18 },
+            { name: "X (Twitter)", count: 170, pos: 56, neu: 24, neg: 20 }
+          ],
+          reviews: [
+            { platform: "TikTok", sentiment: "positive", cleaned: "Noticeably reduced breakage after two weekly 10-minute treatments.", raw: "Noticeably reduced breakage after two weekly 10-minute treatments ✨✨ #olaplex #haircare" },
+            { platform: "Reddit", sentiment: "negative", cleaned: "Bottle finishes quickly on thick hair and price per ounce feels steep.", raw: "Bottle finishes quickly on thick hair and price per ounce feels steep 💸 https://spam.link" },
+            { platform: "Instagram", sentiment: "neutral", cleaned: "Works best as a pre-shampoo treatment rather than an overnight mask.", raw: "Works best as a pre-shampoo treatment rather than an overnight mask. #skincare" }
+          ]
+        }
+      };
+
+      function hashProduct(name) {
+        let h = 0;
+        for (let i = 0; i < name.length; i++) h = ((h << 5) - h + name.charCodeAt(i)) | 0;
+        return Math.abs(h);
+      }
+
+      function buildDynamicProduct(name) {
+        if (PRESETS[name]) return PRESETS[name];
+        const h = hashProduct(name);
+        const raw = 2400 + (h % 6500);
+        const removed = Math.round(raw * (0.06 + (h % 5) * 0.01));
+        const pos = Number((48 + (h % 26) + ((h % 9) * 0.1)).toFixed(1));
+        const neg = Number((10 + (h % 14) + ((h % 7) * 0.1)).toFixed(1));
+        const neu = Number((100 - pos - neg).toFixed(1));
+        const cleaned = raw - removed;
+        const shares = [0.28, 0.24, 0.20, 0.16, 0.12];
+        const names = ["Reddit", "YouTube", "X (Twitter)", "TikTok", "Instagram"];
+        const platforms = names.map((p, idx) => {
+          const pPos = Math.max(25, Math.min(82, Math.round(pos + ((idx % 2 === 0 ? 4 : -4)))));
+          const pNeg = Math.max(6, Math.min(35, Math.round(neg + ((idx % 3 === 0 ? -2 : 3)))));
+          const pNeu = 100 - pPos - pNeg;
+          return { name: p, count: Math.round(cleaned * shares[idx]), pos: pPos, neu: pNeu, neg: pNeg };
+        });
+        return {
+          raw, removed, pos, neu, neg,
+          praise: "Build quality, value", complaint: "Shipping & availability",
+          platforms,
+          reviews: [
+            { platform: "Reddit", sentiment: "positive", cleaned: `${name} delivers consistent everyday performance and feels well-built for the price.`, raw: `${name} delivers consistent everyday performance!! 🔥 and feels well-built for the price https://promo.link` },
+            { platform: "X (Twitter)", sentiment: "negative", cleaned: `Customer support response for ${name} took three days and packaging arrived dented.`, raw: `@BrandHelp Customer support response for ${name} took three days 😡 and packaging arrived dented #fail` },
+            { platform: "YouTube", sentiment: "neutral", cleaned: `Compared ${name} against two alternatives; specs match expectations with minor trade-offs.`, raw: `Compared ${name} against two alternatives; specs match expectations. Subscribe & hit bell!!` },
+            { platform: "TikTok", sentiment: "positive", cleaned: `Setup for ${name} took under five minutes and worked right out of the box.`, raw: `Setup for ${name} took under five minutes ⚡✨ #unboxing #fyp` }
+          ]
+        };
+      }
+
+      let currentProduct = "Sony WH-1000XM5";
+      let currentFilter = "all";
+      let showRaw = false;
+
+      function render() {
+        const data = buildDynamicProduct(currentProduct);
+        const cleaned = data.raw - data.removed;
+        const posCount = Math.round(cleaned * (data.pos / 100));
+        const neuCount = Math.round(cleaned * (data.neu / 100));
+        const negCount = cleaned - posCount - neuCount;
+        const net = (data.pos - data.neg).toFixed(1);
+
+        document.getElementById("stat-raw").textContent = data.raw.toLocaleString();
+        document.getElementById("stat-cleaned").textContent = cleaned.toLocaleString();
+        document.getElementById("stat-removed").textContent = `${data.removed.toLocaleString()} URLs, bots & spam removed`;
+        document.getElementById("pill-pos").querySelector("span:last-child").textContent = `${data.pos}% Pos`;
+        document.getElementById("pill-neu").querySelector("span:last-child").textContent = `${data.neu}% Neu`;
+        document.getElementById("pill-neg").querySelector("span:last-child").textContent = `${data.neg}% Neg`;
+
+        const netEl = document.getElementById("stat-net");
+        netEl.textContent = (Number(net) >= 0 ? "+" : "") + net;
+        netEl.className = `font-mono text-mono-lg tabular-nums ${Number(net) >= 20 ? "text-positive" : Number(net) >= 0 ? "text-light-on-surface" : "text-negative"}`;
+        document.getElementById("stat-verdict").textContent = Number(net) >= 35 ? "Strong positive brand perception" : Number(net) >= 15 ? "Moderately positive reception" : "Mixed sentiment — monitor closely";
+
+        document.getElementById("chart-product-subtitle").textContent = `${currentProduct} · ${cleaned.toLocaleString()} cleaned reviews`;
+        document.getElementById("donut-center-pct").textContent = `${data.pos}%`;
+        document.getElementById("legend-pos").textContent = `${posCount.toLocaleString()} (${data.pos}%)`;
+        document.getElementById("legend-neu").textContent = `${neuCount.toLocaleString()} (${data.neu}%)`;
+        document.getElementById("legend-neg").textContent = `${negCount.toLocaleString()} (${data.neg}%)`;
+
+        // Update SVG Donut (circumference = 2 * pi * 46 ≈ 289.03)
+        const C = 289.03;
+        const posLen = (data.pos / 100) * C;
+        const neuLen = (data.neu / 100) * C;
+        const negLen = C - posLen - neuLen;
+        document.getElementById("donut-pos").setAttribute("stroke-dasharray", `${posLen.toFixed(1)} ${C}`);
+        document.getElementById("donut-neu").setAttribute("stroke-dasharray", `${neuLen.toFixed(1)} ${C}`);
+        document.getElementById("donut-neu").setAttribute("stroke-dashoffset", `${(-posLen).toFixed(1)}`);
+        document.getElementById("donut-neg").setAttribute("stroke-dasharray", `${negLen.toFixed(1)} ${C}`);
+        document.getElementById("donut-neg").setAttribute("stroke-dashoffset", `${(-(posLen + neuLen)).toFixed(1)}`);
+
+        // Platform Stacked Bars
+        const barsEl = document.getElementById("platform-bars");
+        barsEl.innerHTML = data.platforms.map(p => `
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-lg text-light-on-surface">${p.name}</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">${p.count.toLocaleString()} reviews · ${p.pos}% Pos / ${p.neu}% Neu / ${p.neg}% Neg</span>
+            </div>
+            <div class="w-full h-3 rounded overflow-hidden flex bg-light-surface-container-low">
+              <div style="width:${p.pos}%" class="bg-positive transition-all duration-chart-update"></div>
+              <div style="width:${p.neu}%" class="bg-neutral-sentiment transition-all duration-chart-update"></div>
+              <div style="width:${p.neg}%" class="bg-negative transition-all duration-chart-update"></div>
+            </div>
+          </div>
+        `).join("");
+        document.getElementById("platform-total-label").textContent = `${cleaned.toLocaleString()} total`;
+
+        // Reviews List
+        const filtered = data.reviews.filter(r => currentFilter === "all" || r.sentiment === currentFilter);
+        const listEl = document.getElementById("reviews-list");
+        listEl.innerHTML = filtered.map(r => {
+          const badgeClass = r.sentiment === "positive"
+            ? "bg-positive-container text-on-positive-container"
+            : r.sentiment === "negative"
+            ? "bg-negative-container text-on-negative-container"
+            : "bg-neutral-sentiment-container text-on-neutral-sentiment-container";
+          const dotClass = r.sentiment === "positive" ? "bg-positive" : r.sentiment === "negative" ? "bg-negative" : "bg-neutral-sentiment";
+          const label = r.sentiment.charAt(0).toUpperCase() + r.sentiment.slice(1);
+          return `
+            <article class="py-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-label-sm text-light-secondary uppercase">${r.platform}</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${badgeClass}">
+                    <span class="w-1.5 h-1.5 rounded-full ${dotClass}" aria-hidden="true"></span>
+                    <span class="font-body text-label-sm">${label}</span>
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-secondary">Cleaned &amp; classified</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">${r.cleaned}</p>
+              ${showRaw ? `<p class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded border border-light-surface-container-highest">Raw collected: ${r.raw}</p>` : ""}
+            </article>
+          `;
+        }).join("");
+
+        // Update preset chips active style
+        document.querySelectorAll(".preset-chip").forEach(btn => {
+          const active = btn.getAttribute("data-product-preset") === currentProduct;
+          btn.className = active
+            ? "preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-primary bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm transition-colors duration-state-change"
+            : "preset-chip px-gutter-sm py-gutter-xs rounded-full border border-light-surface-container-highest bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-sm transition-colors duration-state-change";
+        });
+      }
+
+      document.getElementById("product-search-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const val = document.getElementById("product-search-input").value.trim();
+        if (val) {
+          currentProduct = val;
+          render();
+        }
+      });
+
+      document.querySelectorAll(".preset-chip").forEach(btn => {
+        btn.addEventListener("click", function () {
+          currentProduct = this.getAttribute("data-product-preset");
+          document.getElementById("product-search-input").value = currentProduct;
+          render();
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+          currentFilter = this.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(b => {
+            const active = b.getAttribute("data-filter") === currentFilter;
+            b.className = active
+              ? "filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm transition-colors duration-state-change"
+              : "filter-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-sm transition-colors duration-state-change";
+          });
+          render();
+        });
+      });
+
+      document.getElementById("toggle-cleaning-diff").addEventListener("click", function () {
+        showRaw = !showRaw;
+        this.setAttribute("aria-pressed", String(showRaw));
+        render();
+      });
+
+      document.getElementById("btn-refresh").addEventListener("click", render);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
